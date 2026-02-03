@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>加速版解决方案 - TalentAI</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/pages.css">
+</head>
+<body>
+  <canvas id="neural-bg"></canvas>
+  
+  <!-- 导航栏 -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="/" class="logo">
+        <svg class="logo-icon" viewBox="0 0 40 40" fill="none">
+          <circle cx="20" cy="20" r="18" stroke="url(#logoGrad)" stroke-width="2"/>
+          <circle cx="20" cy="12" r="4" fill="url(#logoGrad)"/>
+          <circle cx="12" cy="24" r="3" fill="url(#logoGrad)"/>
+          <circle cx="28" cy="24" r="3" fill="url(#logoGrad)"/>
+          <line x1="20" y1="16" x2="14" y2="22" stroke="url(#logoGrad)" stroke-width="1.5"/>
+          <line x1="20" y1="16" x2="26" y2="22" stroke="url(#logoGrad)" stroke-width="1.5"/>
+          <line x1="15" y1="24" x2="25" y2="24" stroke="url(#logoGrad)" stroke-width="1.5"/>
+          <defs>
+            <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#00D4FF"/>
+              <stop offset="100%" stop-color="#7B2DFF"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span>TalentAI</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="/#features">功能</a></li>
+        <li><a href="/#solutions">解决方案</a></li>
+        <li><a href="/#about">关于我们</a></li>
+        <li><a href="/#contact">联系我们</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="/login.html" class="btn-outline">登录</a>
+        <a href="/register.html" class="btn-primary">免费试用</a>
+      </div>
+      <button class="mobile-menu-btn" aria-label="菜单">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- 方案头部 -->
+  <section class="solution-hero">
+    <div class="container">
+      <a href="/#solutions" class="back-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M19 12H5M12 19l-7-7 7-7"/>
+        </svg>
+        查看所有方案
+      </a>
+      <div class="solution-hero-content">
+        <span class="solution-tag">最受欢迎</span>
+        <h1>加速版</h1>
+        <p class="solution-subtitle">适合50-500人成长型企业，全面提升HR效能</p>
+        <div class="price-display">
+          <span class="price-currency">¥</span>
+          <span class="price-amount">2,999</span>
+          <span class="price-period">/月起</span>
+        </div>
+        <div class="solution-cta">
+          <a href="/register.html" class="btn-primary btn-lg">开始14天免费试用</a>
+          <a href="/demo.html" class="btn-outline btn-lg">预约产品演示</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 功能列表 -->
+  <section class="solution-features-section">
+    <div class="container">
+      <h2 class="section-title">包含功能</h2>
+      <div class="solution-features-grid">
+        <div class="solution-feature-card">
+          <div class="feature-check">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+              <path d="M20 6L9 17l-5-5"/>
+            </svg>
+          </div>
+          <div class="feature-info">
+            <h4>智能简历筛选</h4>
+            <p>AI自动解析，每月处理量10,000份</p>
+          </div>
+        </div>
+        <div class="solution-feature-card">
+          <div class="feature-check">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+              <path d="M20 6L9 17l-5-5"/>
+            </svg>
+          </div>
+          <div class="feature-info">
+            <h4>人才测评系统</h4>
+            <p>多维度能力评估，每月500次测评</p>
+          </div>
+        </div>
+        <div class="solution-feature-card">
+          <div class="feature-check">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+              <path d="M20 6L9 17l-5-5"/>
+            </svg>
+          </div>
+          <div class="feature-info">
+            <h4>智能面试助手</h4>
+            <p>AI生成面试问题，实时分析候选人</p>
+          </div>
+        </div>
+        <div class="solution-feature-card">
+          <div class="feature-check">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+              <path d="M20 6L9 17l-5-5"/>
+            </svg>
+          </div>
+          <div class="feature-info">
+            <h4>组织效能分析</h4>
+            <p>实时监测组织健康度，预测离职风险</p>
+          </div>
+        </div>
+        <div class="solution-feature-card">
+          <div class="feature-check">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+              <path d="M20 6L9 17l-5-5"/>
+            </svg>
+          </div>
+          <div class="feature-info">
+            <h4>高级人才库</h4>
+            <p>无限候选人存储，智能标签管理</p>
+          </div>
+        </div>
+        <div class="solution-feature-card">
+          <div class="feature-check">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+              <path d="M20 6L9 17l-5-5"/>
+            </svg>
+          </div>
+          <div class="feature-info">
+            <h4>数据分析看板</h4>
+            <p>招聘全流程数据追踪，ROI可视化</p>
+          </div>
+        </div>
+        <div class="solution-feature-card">
+          <div class="feature-check">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+              <path d="M20 6L9 17l-5-5"/>
+            </svg>
+          </div>
+          <div class="feature-info">
+            <h4>团队协作</h4>
+            <p>最多50个用户账号，权限管理</p>
+          </div>
+        </div>
+        <div class="solution-feature-card">
+          <div class="feature-check">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+              <path d="M20 6L9 17l-5-5"/>
+            </svg>
+          </div>
+          <div class="feature-info">
+            <h4>优先技术支持</h4>
+            <p>工作日8小时内响应，专属客服</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 对比表格 -->
+  <section class="comparison-section">
+    <div class="container">
+      <h2 class="section-title">方案对比</h2>
+      <div class="comparison-table-wrapper">
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>功能特性</th>
+              <th>启航版</th>
+              <th class="highlight">加速版</th>
+              <th>旗舰版</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>月处理简历量</td>
+              <td>1,000份</td>
+              <td class="highlight">10,000份</td>
+              <td>无限制</td>
+            </tr>
+            <tr>
+              <td>人才测评</td>
+              <td>-</td>
+              <td class="highlight">500次/月</td>
+              <td>无限制</td>
+            </tr>
+            <tr>
+              <td>智能面试助手</td>
+              <td>-</td>
+              <td class="highlight">
+                <svg viewBox="0 0 20 20" fill="currentColor"><path d="M16.707 5.293a1 1 0 0 1 0 1.414l-8 8a1 1 0 0 1-1.414 0l-4-4a1 1 0 0 1 1.414-1.414L8 12.586l7.293-7.293a1 1 0 0 1 1.414 0z"/></svg>
+              </td>
+              <td>
+                <svg viewBox="0 0 20 20" fill="currentColor"><path d="M16.707 5.293a1 1 0 0 1 0 1.414l-8 8a1 1 0 0 1-1.414 0l-4-4a1 1 0 0 1 1.414-1.414L8 12.586l7.293-7.293a1 1 0 0 1 1.414 0z"/></svg>
+              </td>
+            </tr>
+            <tr>
+              <td>组织效能分析</td>
+              <td>-</td>
+              <td class="highlight">
+                <svg viewBox="0 0 20 20" fill="currentColor"><path d="M16.707 5.293a1 1 0 0 1 0 1.414l-8 8a1 1 0 0 1-1.414 0l-4-4a1 1 0 0 1 1.414-1.414L8 12.586l7.293-7.293a1 1 0 0 1 1.414 0z"/></svg>
+              </td>
+              <td>
+                <svg viewBox="0 0 20 20" fill="currentColor"><path d="M16.707 5.293a1 1 0 0 1 0 1.414l-8 8a1 1 0 0 1-1.414 0l-4-4a1 1 0 0 1 1.414-1.414L8 12.586l7.293-7.293a1 1 0 0 1 1.414 0z"/></svg>
+              </td>
+            </tr>
+            <tr>
+              <td>用户数量</td>
+              <td>5人</td>
+              <td class="highlight">50人</td>
+              <td>无限制</td>
+            </tr>
+            <tr>
+              <td>API接入</td>
+              <td>-</td>
+              <td class="highlight">基础API</td>
+              <td>完整API</td>
+            </tr>
+            <tr>
+              <td>私有化部署</td>
+              <td>-</td>
+              <td class="highlight">-</td>
+              <td>
+                <svg viewBox="0 0 20 20" fill="currentColor"><path d="M16.707 5.293a1 1 0 0 1 0 1.414l-8 8a1 1 0 0 1-1.414 0l-4-4a1 1 0 0 1 1.414-1.414L8 12.586l7.293-7.293a1 1 0 0 1 1.414 0z"/></svg>
+              </td>
+            </tr>
+            <tr>
+              <td>技术支持</td>
+              <td>邮件</td>
+              <td class="highlight">优先支持</td>
+              <td>专属经理</td>
+            </tr>
+            <tr>
+              <td>价格</td>
+              <td>¥999/月</td>
+              <td class="highlight">¥2,999/月</td>
+              <td>定制报价</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq-section">
+    <div class="container">
+      <h2 class="section-title">常见问题</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>免费试用期间有什么限制吗？</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M6 9l6 6 6-6"/>
+            </svg>
+          </button>
+          <div class="faq-answer">
+            <p>14天免费试用期间，您可以体验加速版的全部功能，没有任何限制。试用期结束后，您可以选择继续订阅或降级到免费版。</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>可以随时升级或降级方案吗？</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M6 9l6 6 6-6"/>
+            </svg>
+          </button>
+          <div class="faq-answer">
+            <p>是的，您可以随时升级或降级您的订阅方案。升级会立即生效，降级将在当前计费周期结束后生效。</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>数据安全如何保障？</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M6 9l6 6 6-6"/>
+            </svg>
+          </button>
+          <div class="faq-answer">
+            <p>我们采用银行级别的加密技术，所有数据传输使用TLS 1.3加密。数据存储在通过ISO 27001认证的数据中心，并定期进行安全审计。</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>支持哪些支付方式？</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M6 9l6 6 6-6"/>
+            </svg>
+          </button>
+          <div class="faq-answer">
+            <p>我们支持信用卡、借记卡、支付宝、微信支付以及企业对公转账。年付用户可享受额外优惠。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="page-cta">
+    <div class="container">
+      <h2>准备好提升您的HR效能了吗？</h2>
+      <p>加入500+企业，体验AI驱动的人才管理</p>
+      <div class="cta-buttons">
+        <a href="/register.html" class="btn-primary btn-lg">开始免费试用</a>
+        <a href="/demo.html" class="btn-outline btn-lg">预约演示</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-simple">
+        <p>&copy; 2026 TalentAI. 保留所有权利。</p>
+        <div class="footer-links-inline">
+          <a href="/">首页</a>
+          <a href="/#features">功能</a>
+          <a href="/#solutions">解决方案</a>
+          <a href="/#contact">联系我们</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/main.js"></script>
+  <script>
+    // FAQ折叠
+    document.querySelectorAll('.faq-question').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.parentElement;
+        const isOpen = item.classList.contains('active');
+        
+        // 关闭所有
+        document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+        
+        // 切换当前
+        if (!isOpen) {
+          item.classList.add('active');
+        }
+      });
+    });
+  </script>
+</body>
+</html>

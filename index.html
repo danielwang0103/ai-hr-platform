@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TalentAI - 智能人才管理平台</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <!-- 背景动画画布 -->
+  <canvas id="neural-bg"></canvas>
+  
+  <!-- 导航栏 -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo">
+        <svg class="logo-icon" viewBox="0 0 40 40" fill="none">
+          <circle cx="20" cy="20" r="18" stroke="url(#logoGrad)" stroke-width="2"/>
+          <circle cx="20" cy="12" r="4" fill="url(#logoGrad)"/>
+          <circle cx="12" cy="24" r="3" fill="url(#logoGrad)"/>
+          <circle cx="28" cy="24" r="3" fill="url(#logoGrad)"/>
+          <line x1="20" y1="16" x2="14" y2="22" stroke="url(#logoGrad)" stroke-width="1.5"/>
+          <line x1="20" y1="16" x2="26" y2="22" stroke="url(#logoGrad)" stroke-width="1.5"/>
+          <line x1="15" y1="24" x2="25" y2="24" stroke="url(#logoGrad)" stroke-width="1.5"/>
+          <defs>
+            <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#00D4FF"/>
+              <stop offset="100%" stop-color="#7B2DFF"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span>TalentAI</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#features">功能</a></li>
+        <li><a href="#solutions">解决方案</a></li>
+        <li><a href="#about">关于我们</a></li>
+        <li><a href="#contact">联系我们</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="/login.html" class="btn-outline">登录</a>
+        <a href="/register.html" class="btn-primary">免费试用</a>
+      </div>
+      <button class="mobile-menu-btn" aria-label="菜单">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero区域 -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <svg class="badge-icon" viewBox="0 0 20 20" fill="currentColor">
+          <path d="M10 2L13.09 8.26L20 9.27L15 14.14L16.18 21.02L10 17.77L3.82 21.02L5 14.14L0 9.27L6.91 8.26L10 2Z"/>
+        </svg>
+        <span>AI驱动的新一代HR解决方案</span>
+      </div>
+      <h1 class="hero-title">
+        用<span class="gradient-text">人工智能</span><br>
+        重塑人才管理未来
+      </h1>
+      <p class="hero-desc">
+        TalentAI 融合前沿AI技术与人力资源专业知识，为企业提供智能招聘、
+        人才评估、组织发展的一站式解决方案，让HR工作更高效、更精准。
+      </p>
+      <div class="hero-actions">
+        <a href="/register.html" class="btn-primary btn-lg">
+          <span>开始免费试用</span>
+          <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </a>
+        <a href="#" class="btn-ghost btn-lg">
+          <svg class="btn-play" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+          <span>观看演示</span>
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-number" data-count="500">0</span>
+          <span class="stat-suffix">+</span>
+          <span class="stat-label">企业客户</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-number" data-count="98">0</span>
+          <span class="stat-suffix">%</span>
+          <span class="stat-label">客户满意度</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-number" data-count="50">0</span>
+          <span class="stat-suffix">M+</span>
+          <span class="stat-label">人才数据</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="ai-brain">
+        <div class="brain-core">
+          <svg viewBox="0 0 200 200" class="brain-svg">
+            <defs>
+              <radialGradient id="coreGrad" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#00D4FF" stop-opacity="0.8"/>
+                <stop offset="100%" stop-color="#7B2DFF" stop-opacity="0.2"/>
+              </radialGradient>
+            </defs>
+            <circle cx="100" cy="100" r="60" fill="url(#coreGrad)" class="core-circle"/>
+            <!-- 连接节点 -->
+            <g class="nodes">
+              <circle cx="100" cy="40" r="8" class="node"/>
+              <circle cx="160" cy="70" r="6" class="node"/>
+              <circle cx="160" cy="130" r="8" class="node"/>
+              <circle cx="100" cy="160" r="6" class="node"/>
+              <circle cx="40" cy="130" r="8" class="node"/>
+              <circle cx="40" cy="70" r="6" class="node"/>
+            </g>
+            <!-- 连接线 -->
+            <g class="connections" stroke="url(#logoGrad)" stroke-width="1" opacity="0.5">
+              <line x1="100" y1="48" x2="100" y2="60"/>
+              <line x1="154" y1="74" x2="140" y2="85"/>
+              <line x1="154" y1="126" x2="140" y2="115"/>
+              <line x1="100" y1="152" x2="100" y2="140"/>
+              <line x1="46" y1="126" x2="60" y2="115"/>
+              <line x1="46" y1="74" x2="60" y2="85"/>
+            </g>
+          </svg>
+        </div>
+        <div class="orbit orbit-1"></div>
+        <div class="orbit orbit-2"></div>
+        <div class="orbit orbit-3"></div>
+        <div class="floating-cards">
+          <div class="float-card card-1">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+            <span>智能招聘</span>
+          </div>
+          <div class="float-card card-2">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 20V10M18 20V4M6 20v-4"/>
+            </svg>
+            <span>数据分析</span>
+          </div>
+          <div class="float-card card-3">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+            <span>团队协作</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 功能特点 -->
+  <section class="features" id="features">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">核心功能</span>
+        <h2 class="section-title">AI赋能HR全流程</h2>
+        <p class="section-desc">从招聘到留任，用智能技术优化每一个环节</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 48 48" fill="none">
+              <rect x="4" y="4" width="40" height="40" rx="8" fill="url(#featGrad1)" fill-opacity="0.1"/>
+              <path d="M24 14v20M14 24h20" stroke="url(#featGrad1)" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="24" cy="24" r="8" stroke="url(#featGrad1)" stroke-width="2"/>
+              <defs>
+                <linearGradient id="featGrad1" x1="4" y1="4" x2="44" y2="44">
+                  <stop stop-color="#00D4FF"/><stop offset="1" stop-color="#7B2DFF"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <h3>智能简历筛选</h3>
+          <p>AI自动解析简历，精准匹配岗位需求，筛选效率提升90%</p>
+          <a href="#" class="feature-link">
+            了解更多
+            <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10.293 3.293a1 1 0 0 1 1.414 0l6 6a1 1 0 0 1 0 1.414l-6 6a1 1 0 0 1-1.414-1.414L14.586 11H3a1 1 0 1 1 0-2h11.586l-4.293-4.293a1 1 0 0 1 0-1.414z"/></svg>
+          </a>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 48 48" fill="none">
+              <rect x="4" y="4" width="40" height="40" rx="8" fill="url(#featGrad2)" fill-opacity="0.1"/>
+              <path d="M16 28l6 6 12-16" stroke="url(#featGrad2)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <defs>
+                <linearGradient id="featGrad2" x1="4" y1="4" x2="44" y2="44">
+                  <stop stop-color="#00D4FF"/><stop offset="1" stop-color="#7B2DFF"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <h3>人才测评系统</h3>
+          <p>多维度能力评估，AI生成人才画像，让用人决策有据可依</p>
+          <a href="#" class="feature-link">
+            了解更多
+            <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10.293 3.293a1 1 0 0 1 1.414 0l6 6a1 1 0 0 1 0 1.414l-6 6a1 1 0 0 1-1.414-1.414L14.586 11H3a1 1 0 1 1 0-2h11.586l-4.293-4.293a1 1 0 0 1 0-1.414z"/></svg>
+          </a>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 48 48" fill="none">
+              <rect x="4" y="4" width="40" height="40" rx="8" fill="url(#featGrad3)" fill-opacity="0.1"/>
+              <path d="M12 34V22M24 34V14M36 34V26" stroke="url(#featGrad3)" stroke-width="3" stroke-linecap="round"/>
+              <defs>
+                <linearGradient id="featGrad3" x1="4" y1="4" x2="44" y2="44">
+                  <stop stop-color="#00D4FF"/><stop offset="1" stop-color="#7B2DFF"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <h3>组织效能分析</h3>
+          <p>实时监测组织健康度，预测离职风险，提供优化建议</p>
+          <a href="#" class="feature-link">
+            了解更多
+            <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10.293 3.293a1 1 0 0 1 1.414 0l6 6a1 1 0 0 1 0 1.414l-6 6a1 1 0 0 1-1.414-1.414L14.586 11H3a1 1 0 1 1 0-2h11.586l-4.293-4.293a1 1 0 0 1 0-1.414z"/></svg>
+          </a>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 48 48" fill="none">
+              <rect x="4" y="4" width="40" height="40" rx="8" fill="url(#featGrad4)" fill-opacity="0.1"/>
+              <circle cx="24" cy="18" r="6" stroke="url(#featGrad4)" stroke-width="2"/>
+              <path d="M16 36c0-4.418 3.582-8 8-8s8 3.582 8 8" stroke="url(#featGrad4)" stroke-width="2"/>
+              <circle cx="36" cy="14" r="4" stroke="url(#featGrad4)" stroke-width="2"/>
+              <circle cx="12" cy="14" r="4" stroke="url(#featGrad4)" stroke-width="2"/>
+              <defs>
+                <linearGradient id="featGrad4" x1="4" y1="4" x2="44" y2="44">
+                  <stop stop-color="#00D4FF"/><stop offset="1" stop-color="#7B2DFF"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <h3>智能面试助手</h3>
+          <p>AI生成面试问题，实时分析候选人表现，辅助面试决策</p>
+          <a href="#" class="feature-link">
+            了解更多
+            <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10.293 3.293a1 1 0 0 1 1.414 0l6 6a1 1 0 0 1 0 1.414l-6 6a1 1 0 0 1-1.414-1.414L14.586 11H3a1 1 0 1 1 0-2h11.586l-4.293-4.293a1 1 0 0 1 0-1.414z"/></svg>
+          </a>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 48 48" fill="none">
+              <rect x="4" y="4" width="40" height="40" rx="8" fill="url(#featGrad5)" fill-opacity="0.1"/>
+              <path d="M24 12l3 6 6 1-4 4 1 6-6-3-6 3 1-6-4-4 6-1 3-6z" stroke="url(#featGrad5)" stroke-width="2" stroke-linejoin="round"/>
+              <defs>
+                <linearGradient id="featGrad5" x1="4" y1="4" x2="44" y2="44">
+                  <stop stop-color="#00D4FF"/><stop offset="1" stop-color="#7B2DFF"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <h3>员工发展规划</h3>
+          <p>个性化学习路径推荐，职业发展AI教练，助力人才成长</p>
+          <a href="#" class="feature-link">
+            了解更多
+            <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10.293 3.293a1 1 0 0 1 1.414 0l6 6a1 1 0 0 1 0 1.414l-6 6a1 1 0 0 1-1.414-1.414L14.586 11H3a1 1 0 1 1 0-2h11.586l-4.293-4.293a1 1 0 0 1 0-1.414z"/></svg>
+          </a>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 48 48" fill="none">
+              <rect x="4" y="4" width="40" height="40" rx="8" fill="url(#featGrad6)" fill-opacity="0.1"/>
+              <path d="M14 24h20M24 14v20" stroke="url(#featGrad6)" stroke-width="2"/>
+              <circle cx="24" cy="24" r="12" stroke="url(#featGrad6)" stroke-width="2"/>
+              <circle cx="24" cy="24" r="4" fill="url(#featGrad6)"/>
+              <defs>
+                <linearGradient id="featGrad6" x1="4" y1="4" x2="44" y2="44">
+                  <stop stop-color="#00D4FF"/><stop offset="1" stop-color="#7B2DFF"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <h3>招聘效果追踪</h3>
+          <p>全链路数据追踪，ROI可视化分析，持续优化招聘策略</p>
+          <a href="#" class="feature-link">
+            了解更多
+            <svg viewBox="0 0 20 20" fill="currentColor"><path d="M10.293 3.293a1 1 0 0 1 1.414 0l6 6a1 1 0 0 1 0 1.414l-6 6a1 1 0 0 1-1.414-1.414L14.586 11H3a1 1 0 1 1 0-2h11.586l-4.293-4.293a1 1 0 0 1 0-1.414z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 解决方案 -->
+  <section class="solutions" id="solutions">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">解决方案</span>
+        <h2 class="section-title">为不同规模企业量身定制</h2>
+        <p class="section-desc">无论您是初创企业还是大型集团，我们都有适合的方案</p>
+      </div>
+      <div class="solutions-grid">
+        <div class="solution-card">
+          <div class="solution-header">
+            <div class="solution-icon">
+              <svg viewBox="0 0 32 32" fill="none">
+                <rect x="4" y="12" width="24" height="16" rx="2" stroke="currentColor" stroke-width="2"/>
+                <path d="M12 12V8a4 4 0 0 1 8 0v4" stroke="currentColor" stroke-width="2"/>
+              </svg>
+            </div>
+            <span class="solution-badge">初创企业</span>
+          </div>
+          <h3>启航版</h3>
+          <p class="solution-desc">适合50人以下团队，快速搭建招聘体系</p>
+          <ul class="solution-features">
+            <li>
+              <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 0 1 0 1.414l-8 8a1 1 0 0 1-1.414 0l-4-4a1 1 0 0 1 1.414-1.414L8 12.586l7.293-7.293a1 1 0 0 1 1.414 0z"/></svg>
+              智能简历筛选
+            </li>
+            <li>
+              <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 0 1 0 1.414l-8 8a1 1 0 0 1-1.414 0l-4-4a1 1 0 0 1 1.414-1.414L8 12.586l7.293-7.293a1 1 0 0 1 1.414 0z"/></svg>
+              基础人才库
+            </li>
+            <li>
+              <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 0 1 0 1.414l-8 8a1 1 0 0 1-1.414 0l-4-4a1 1 0 0 1 1.414-1.414L8 12.586l7.293-7.293a1 1 0 0 1 1.414 0z"/></svg>
+              招聘数据看板
+            </li>
+          </ul>
+          <a href="#" class="btn-outline btn-block">了解详情</a>
+        </div>
+        <div class="solution-card featured">
+          <div class="featured-badge">最受欢迎</div>
+          <div class="solution-header">
+            <div class="solution-icon">
+              <svg viewBox="0 0 32 32" fill="none">
+                <rect x="2" y="6" width="28" height="20" rx="2" stroke="currentColor" stroke-width="2"/>
+                <path d="M2 12h28M8 18h4M8 22h8" stroke="currentColor" stroke-width="2"/>
+              </svg>
+            </div>
+            <span class="solution-badge">成长型企业</span>
+          </div>
+          <h3>加速版</h3>
+          <p class="solution-desc">适合50-500人团队，全面提升HR效能</p>
+          <ul class="solution-features">
+            <li>
+              <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 0 1 0 1.414l-8 8a1 1 0 0 1-1.414 0l-4-4a1 1 0 0 1 1.414-1.414L8 12.586l7.293-7.293a1 1 0 0 1 1.414 0z"/></svg>
+              启航版全部功能
+            </li>
+            <li>
+              <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 0 1 0 1.414l-8 8a1 1 0 0 1-1.414 0l-4-4a1 1 0 0 1 1.414-1.414L8 12.586l7.293-7.293a1 1 0 0 1 1.414 0z"/></svg>
+              AI人才测评
+            </li>
+            <li>
+              <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 0 1 0 1.414l-8 8a1 1 0 0 1-1.414 0l-4-4a1 1 0 0 1 1.414-1.414L8 12.586l7.293-7.293a1 1 0 0 1 1.414 0z"/></svg>
+              智能面试助手
+            </li>
+            <li>
+              <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 0 1 0 1.414l-8 8a1 1 0 0 1-1.414 0l-4-4a1 1 0 0 1 1.414-1.414L8 12.586l7.293-7.293a1 1 0 0 1 1.414 0z"/></svg>
+              组织效能分析
+            </li>
+          </ul>
+          <a href="#" class="btn-primary btn-block">立即开始</a>
+        </div>
+        <div class="solution-card">
+          <div class="solution-header">
+            <div class="solution-icon">
+              <svg viewBox="0 0 32 32" fill="none">
+                <rect x="4" y="4" width="24" height="24" rx="2" stroke="currentColor" stroke-width="2"/>
+                <path d="M4 12h24M12 12v16" stroke="currentColor" stroke-width="2"/>
+              </svg>
+            </div>
+            <span class="solution-badge">大型企业</span>
+          </div>
+          <h3>旗舰版</h3>
+          <p class="solution-desc">适合500人以上集团，定制化企业方案</p>
+          <ul class="solution-features">
+            <li>
+              <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 0 1 0 1.414l-8 8a1 1 0 0 1-1.414 0l-4-4a1 1 0 0 1 1.414-1.414L8 12.586l7.293-7.293a1 1 0 0 1 1.414 0z"/></svg>
+              加速版全部功能
+            </li>
+            <li>
+              <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 0 1 0 1.414l-8 8a1 1 0 0 1-1.414 0l-4-4a1 1 0 0 1 1.414-1.414L8 12.586l7.293-7.293a1 1 0 0 1 1.414 0z"/></svg>
+              私有化部署
+            </li>
+            <li>
+              <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 0 1 0 1.414l-8 8a1 1 0 0 1-1.414 0l-4-4a1 1 0 0 1 1.414-1.414L8 12.586l7.293-7.293a1 1 0 0 1 1.414 0z"/></svg>
+              专属客户成功经理
+            </li>
+            <li>
+              <svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 0 1 0 1.414l-8 8a1 1 0 0 1-1.414 0l-4-4a1 1 0 0 1 1.414-1.414L8 12.586l7.293-7.293a1 1 0 0 1 1.414 0z"/></svg>
+              API深度集成
+            </li>
+          </ul>
+          <a href="#" class="btn-outline btn-block">联系销售</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 关于我们 -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-content">
+        <span class="section-tag">关于我们</span>
+        <h2 class="section-title">科技与人文的完美融合</h2>
+        <p class="about-desc">
+          TalentAI 由一群热爱HR科技的创业者创立，我们相信AI可以让人力资源管理
+          更加人性化、更加高效。我们的使命是帮助每一家企业找到最合适的人才，
+          让每一位求职者找到最适合的机会。
+        </p>
+        <div class="about-values">
+          <div class="value-item">
+            <div class="value-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+            </div>
+            <h4>数据安全</h4>
+            <p>企业级加密，隐私保护</p>
+          </div>
+          <div class="value-item">
+            <div class="value-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M12 6v6l4 2"/>
+              </svg>
+            </div>
+            <h4>持续创新</h4>
+            <p>每月功能更新迭代</p>
+          </div>
+          <div class="value-item">
+            <div class="value-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+            </div>
+            <h4>客户至上</h4>
+            <p>7×24小时专属服务</p>
+          </div>
+        </div>
+      </div>
+      <div class="about-visual">
+        <div class="tech-grid">
+          <div class="grid-item">
+            <span class="grid-label">自然语言处理</span>
+            <div class="grid-bar"><div class="grid-fill" style="--fill: 95%"></div></div>
+          </div>
+          <div class="grid-item">
+            <span class="grid-label">机器学习</span>
+            <div class="grid-bar"><div class="grid-fill" style="--fill: 90%"></div></div>
+          </div>
+          <div class="grid-item">
+            <span class="grid-label">知识图谱</span>
+            <div class="grid-bar"><div class="grid-fill" style="--fill: 85%"></div></div>
+          </div>
+          <div class="grid-item">
+            <span class="grid-label">计算机视觉</span>
+            <div class="grid-bar"><div class="grid-fill" style="--fill: 80%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 客户评价 -->
+  <section class="testimonials">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">客户心声</span>
+        <h2 class="section-title">他们选择了TalentAI</h2>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="quote-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+            </svg>
+          </div>
+          <p class="testimonial-text">
+            "TalentAI帮助我们将招聘周期从30天缩短到10天，简历筛选准确率提升了80%。
+            这是我用过的最智能的HR工具。"
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar">
+              <svg viewBox="0 0 40 40" fill="none">
+                <circle cx="20" cy="20" r="20" fill="url(#avatarGrad1)"/>
+                <text x="20" y="25" text-anchor="middle" fill="white" font-size="14">张</text>
+                <defs>
+                  <linearGradient id="avatarGrad1" x1="0" y1="0" x2="40" y2="40">
+                    <stop stop-color="#00D4FF"/><stop offset="1" stop-color="#7B2DFF"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <div class="author-info">
+              <span class="author-name">张明</span>
+              <span class="author-title">某科技公司 HRD</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="quote-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+            </svg>
+          </div>
+          <p class="testimonial-text">
+            "AI面试助手让我们的面试效率提升了3倍，候选人体验也大幅改善。
+            强烈推荐给所有快速扩张的公司。"
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar">
+              <svg viewBox="0 0 40 40" fill="none">
+                <circle cx="20" cy="20" r="20" fill="url(#avatarGrad2)"/>
+                <text x="20" y="25" text-anchor="middle" fill="white" font-size="14">李</text>
+                <defs>
+                  <linearGradient id="avatarGrad2" x1="0" y1="0" x2="40" y2="40">
+                    <stop stop-color="#7B2DFF"/><stop offset="1" stop-color="#FF2D7B"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <div class="author-info">
+              <span class="author-name">李婷</span>
+              <span class="author-title">某电商平台 招聘经理</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="quote-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+            </svg>
+          </div>
+          <p class="testimonial-text">
+            "组织效能分析帮我们提前预警了离职风险，去年关键人才保留率提升了25%。
+            数据驱动决策真的很重要。"
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar">
+              <svg viewBox="0 0 40 40" fill="none">
+                <circle cx="20" cy="20" r="20" fill="url(#avatarGrad3)"/>
+                <text x="20" y="25" text-anchor="middle" fill="white" font-size="14">王</text>
+                <defs>
+                  <linearGradient id="avatarGrad3" x1="0" y1="0" x2="40" y2="40">
+                    <stop stop-color="#00D4FF"/><stop offset="1" stop-color="#00FF88"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <div class="author-info">
+              <span class="author-name">王强</span>
+              <span class="author-title">某金融集团 CHRO</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA区域 -->
+  <section class="cta" id="contact">
+    <div class="cta-bg"></div>
+    <div class="container">
+      <div class="cta-content">
+        <h2>准备好开启智能HR之旅了吗？</h2>
+        <p>免费试用14天，无需信用卡，体验AI如何改变您的HR工作</p>
+        <div class="cta-actions">
+          <a href="#" class="btn-primary btn-lg">
+            <span>立即开始免费试用</span>
+            <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </a>
+          <a href="#" class="btn-outline-light btn-lg">预约演示</a>
+        </div>
+        <div class="cta-trust">
+          <span>已获信任</span>
+          <div class="trust-logos">
+            <div class="trust-logo">
+              <svg viewBox="0 0 80 24" fill="currentColor">
+                <rect x="0" y="4" width="16" height="16" rx="2"/>
+                <text x="24" y="17" font-size="12" font-weight="600">科技A</text>
+              </svg>
+            </div>
+            <div class="trust-logo">
+              <svg viewBox="0 0 80 24" fill="currentColor">
+                <circle cx="8" cy="12" r="8"/>
+                <text x="24" y="17" font-size="12" font-weight="600">企业B</text>
+              </svg>
+            </div>
+            <div class="trust-logo">
+              <svg viewBox="0 0 80 24" fill="currentColor">
+                <polygon points="8,0 16,24 0,24"/>
+                <text x="24" y="17" font-size="12" font-weight="600">集团C</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="logo">
+            <svg class="logo-icon" viewBox="0 0 40 40" fill="none">
+              <circle cx="20" cy="20" r="18" stroke="url(#footerLogoGrad)" stroke-width="2"/>
+              <circle cx="20" cy="12" r="4" fill="url(#footerLogoGrad)"/>
+              <circle cx="12" cy="24" r="3" fill="url(#footerLogoGrad)"/>
+              <circle cx="28" cy="24" r="3" fill="url(#footerLogoGrad)"/>
+              <line x1="20" y1="16" x2="14" y2="22" stroke="url(#footerLogoGrad)" stroke-width="1.5"/>
+              <line x1="20" y1="16" x2="26" y2="22" stroke="url(#footerLogoGrad)" stroke-width="1.5"/>
+              <line x1="15" y1="24" x2="25" y2="24" stroke="url(#footerLogoGrad)" stroke-width="1.5"/>
+              <defs>
+                <linearGradient id="footerLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#00D4FF"/>
+                  <stop offset="100%" stop-color="#7B2DFF"/>
+                </linearGradient>
+              </defs>
+            </svg>
+            <span>TalentAI</span>
+          </a>
+          <p>用人工智能重塑人才管理未来</p>
+          <div class="social-links">
+            <a href="#" aria-label="微信">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213 0 .163.13.295.29.295a.326.326 0 0 0 .167-.054l1.903-1.114a.864.864 0 0 1 .717-.098 10.16 10.16 0 0 0 2.837.403c.276 0 .543-.027.811-.05-.857-2.578.157-4.972 1.932-6.446 1.703-1.415 3.882-1.98 5.853-1.838-.576-3.583-4.196-6.348-8.596-6.348z"/>
+              </svg>
+            </a>
+            <a href="#" aria-label="微博">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M10.098 20.323c-3.977.391-7.414-1.406-7.672-4.02-.259-2.609 2.759-5.047 6.74-5.441 3.979-.394 7.413 1.404 7.671 4.018.259 2.6-2.759 5.049-6.737 5.439l-.002.004z"/>
+              </svg>
+            </a>
+            <a href="#" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <h4>产品</h4>
+          <ul>
+            <li><a href="#">智能招聘</a></li>
+            <li><a href="#">人才测评</a></li>
+            <li><a href="#">组织分析</a></li>
+            <li><a href="#">员工发展</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>解决方案</h4>
+          <ul>
+            <li><a href="#">初创企业</a></li>
+            <li><a href="#">成长型企业</a></li>
+            <li><a href="#">大型集团</a></li>
+            <li><a href="#">行业方案</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>资源</h4>
+          <ul>
+            <li><a href="#">帮助中心</a></li>
+            <li><a href="#">API文档</a></li>
+            <li><a href="#">博客</a></li>
+            <li><a href="#">案例研究</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>公司</h4>
+          <ul>
+            <li><a href="#">关于我们</a></li>
+            <li><a href="#">加入我们</a></li>
+            <li><a href="#">新闻动态</a></li>
+            <li><a href="#">联系我们</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 TalentAI. 保留所有权利。</p>
+        <div class="footer-legal">
+          <a href="#">隐私政策</a>
+          <a href="#">服务条款</a>
+          <a href="#">Cookie设置</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/main.js"></script>
+</body>
+</html>
